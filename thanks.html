@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נרשמתם! — קורס פרומפטים</title>
+<meta name="claude:search" content="Hebrew thank-you page after buying a prompt-engineering course: confirmation, a button to join the course WhatsApp group, add-to-calendar links for the two live Zoom sessions, and what happens next. Cobalt and lime celebratory style.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!-- פיקסל מטא: להדביק כאן את קוד הבסיס של הדאטהסט 1025399003801184 כשהאתר עולה לכתובת ציבורית.
+     אירוע הרכישה נשלח מהסקריפט למטה (fbq Purchase), פעם אחת בלבד לכל דפדפן. -->
+<style>
+/* VOICE: a warm, short "you're in" — then exactly what to do next.
+   IDEA: the stamped ticket handed back at the box office.
+   PICTURE: a big lime check stamp over the cobalt band.
+   COLOUR and TYPE: cobalt band, paper ground, lime accents; Karantina headline, Heebo text.
+   LAYOUT: one column of three numbered steps, max 760px. */
+:root{color-scheme:light;--co:#2323ff;--ink:#0c0c22;--pa:#f4f2ec;--li:#d6ff3a;--mu:#55556f;--line:#e2e0d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pa);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif}
+.skip{position:fixed;top:-100px;right:12px;background:var(--li);padding:12px 18px;border-radius:12px;font-weight:900;color:var(--ink)}
+.skip:focus{top:12px}
+header{background:var(--co);color:#fff;text-align:center;padding:clamp(40px,7vw,80px) 18px clamp(36px,6vw,64px)}
+.stamp{width:110px;height:110px;margin:0 auto 18px;border-radius:50%;background:var(--li);color:var(--ink);display:grid;place-items:center;transform:rotate(-8deg);box-shadow:0 10px 30px rgba(0,0,40,.35)}
+.stamp svg{width:58px;height:58px}
+h1{font:700 clamp(56px,9vw,96px)/.9 Karantina,Heebo,sans-serif;margin:0 0 12px}
+header p{max-width:560px;margin:0 auto;font-size:19px}
+main{max-width:760px;margin:0 auto;padding:36px 18px 60px}
+.step{background:#fff;border-radius:22px;padding:22px 24px;margin-bottom:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.n{font:700 54px/.8 Karantina;color:var(--co)}
+h2{font:900 20px/1.3 Heebo;margin:4px 0 6px}
+.step p{margin:0 0 10px;color:var(--mu)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;text-decoration:none;font:900 16px Heebo;margin:4px 0 4px 8px}
+.wa{background:#25d366;color:#fff}
+.cal{background:var(--pa);color:var(--ink);border:2px solid var(--line)}
+a:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+.small{font-size:14px;color:var(--mu);text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+<header>
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>אתם בפנים!</h1>
+  <p>התשלום התקבל וההרשמה לקורס הפרומפטים הושלמה. חשבונית מס-קבלה בדרך למייל שלכם.</p>
+</header>
+<main id="main">
+  <section class="step"><div class="n" aria-hidden="true">1</div><div>
+    <h2>הצטרפו לקבוצת הוואטסאפ של הקורס</h2>
+    <p>שם יהיו התזכורות, הקישור לזום, החומרים והשאלות.</p>
+    <div id="group"></div>
+  </div></section>
+  <section class="step"><div class="n" aria-hidden="true">2</div><div>
+    <h2>שימו את המפגשים ביומן</h2>
+    <p>שני ערבים, שעתיים וחצי כל אחד. שווה לשריין מראש.</p>
+    <div id="cals"></div>
+  </div></section>
+  <section class="step"><div class="n" aria-hidden="true">3</div><div>
+    <h2>בואו עם משימה אמיתית</h2>
+    <p>חשבו על משימה אחת מהעבודה שלכם — פוסט, מודעה, מחקר או מייל — שתרצו לפתור עם AI. נעבוד עליה יחד במפגש הראשון.</p>
+  </div></section>
+  <p class="small">שאלות? <a id="contact" href="index.html#contact">צרו קשר</a> · <a href="index.html">חזרה לעמוד הקורס</a> · <a href="index.html#a11y-statement">הצהרת נגישות</a></p>
+</main>
+<script src="assets/config.js"></script>
+<script>
+{
+const CFG=Object.assign({whatsapp:"",groupUrl:"",price:499,course:"",sessions:[]},window.SITE_CFG||{});
+const g=document.getElementById('group');
+const link=(href,cls,txt)=>{const a=document.createElement('a');a.className='btn '+cls;a.href=href;a.target='_blank';a.rel='noopener';a.textContent=txt;return a};
+if(CFG.groupUrl)g.append(link(CFG.groupUrl,'wa','הצטרפות לקבוצה'));
+else if(CFG.whatsapp)g.append(link(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent('היי דביר, נרשמתי לקורס הפרומפטים — אשמח להצטרף לקבוצה')}`,'wa','שלחו לי הודעה ואצרף אתכם'));
+else{const p=document.createElement('p');p.textContent='קישור ההצטרפות יישלח אליכם במייל ובוואטסאפ בתוך 24 שעות.';g.append(p)}
+/* Israel is UTC+2 in January */
+const utc=(d,t)=>{const[h,m]=t.split(':').map(Number);const x=new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),h-2,m));return x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'};
+const c=document.getElementById('cals');
+CFG.sessions.forEach(s=>{const u=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent((CFG.course||'קורס פרומפטים')+' — '+s.label)}&dates=${utc(s.date,s.from)}/${utc(s.date,s.to)}&details=${encodeURIComponent('קישור הזום יישלח במייל ובקבוצת הוואטסאפ')}`;c.append(link(u,'cal',`${s.label} · ${s.text} · ${s.from}`))});
+/* Meta Purchase event, once per browser */
+try{if(window.fbq&&!localStorage.getItem('purchase-sent')){fbq('track','Purchase',{value:CFG.price,currency:'ILS'});localStorage.setItem('purchase-sent','1')}}catch(_){}
+}
+</script>
+</body>
+</html>

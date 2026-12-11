@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קורס פרומפטים — דביר כהן</title>
+<meta name="claude:search" content="Hebrew landing page for an online prompt-engineering course for businesses and marketers. Visitors watch a live prompt compiler turn a vague request into a structured expert prompt, browse client logos, the curriculum of two live sessions, the instructor's international talks, pricing and FAQ, then buy or send a contact message. Electric cobalt and acid-lime poster style with huge condensed Hebrew headlines.">
+<meta name="description" content="קורס פרומפטים לעסקים ולאנשי שיווק עם דביר כהן: 2 מפגשי לייב בזום, 5.1 ו-12.1.2027, וקבוצת וואטסאפ לתמיכה. 499 ₪.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://prompt.ez-commerce.net/">
+<meta property="og:title" content="קורס פרומפטים — דביר כהן | 2027, הגיע הזמן לעלות רמה">
+<meta property="og:description" content="2 מפגשי לייב בזום + קבוצת וואטסאפ. תלמדו לכתוב פרומפטים שמוציאים מה-AI עבודה של איש מקצוע. 499 ₪.">
+<meta property="og:image" content="https://prompt.ez-commerce.net/assets/img/b1.jpg">
+<meta property="og:locale" content="he_IL">
+<link rel="canonical" href="https://prompt.ez-commerce.net/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Heebo:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, confident, a little crazy — a poster that talks back, but every claim is real.
+   IDEA: the page behaves like a prompt compiler: a lazy request goes in, an expert brief comes out.
+   PICTURE: a live compiler console in the hero that rewrites prompts in front of you; the same idea runs through the demo.
+   COLOUR and TYPE: electric cobalt field, paper white, acid lime for action, hot coral for "before". Karantina display, Heebo text.
+   LAYOUT: full-bleed cobalt bands alternating with paper bands; content max 1240px; everything stacks under 600px. */
+:root{color-scheme:light;--co:#2323ff;--co2:#1414c8;--ink:#0c0c22;--pa:#f4f2ec;--li:#d6ff3a;--hot:#e0283d;--mu:#5d5d7a;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--pa);color:var(--ink);font:17px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.w{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.blue{background:var(--co);color:#fff}
+.dk{background:var(--ink);color:#fff}
+h1,h2,.disp{font-family:Karantina,Heebo,sans-serif;font-weight:700;line-height:.92;margin:0;text-wrap:balance;letter-spacing:.2px}
+h1{font-size:clamp(64px,10.5vw,150px)}
+h2{font-size:clamp(52px,7.4vw,104px)}
+h3{font:900 22px/1.25 Heebo,sans-serif;margin:0 0 8px}
+p{margin:0 0 14px}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:62ch}
+.mark{background:var(--li);color:var(--ink);padding:0 .12em;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:900 18px Heebo,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--li);outline-offset:3px}
+.btn.lime{background:var(--li);color:var(--ink);box-shadow:0 6px 0 #9fc400}
+.btn.lime:hover{transform:translateY(-2px);box-shadow:0 8px 0 #9fc400}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(35,35,255,.92);backdrop-filter:blur(10px);color:#fff}
+nav .w{display:flex;align-items:center;gap:22px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.logo{font:700 34px/1 Karantina,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{font-style:normal;background:var(--li);color:var(--ink);border-radius:8px;padding:2px 8px 0;font-size:26px}
+nav .links{display:flex;gap:20px;margin-inline-start:auto;font-weight:500;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+@media(max-width:860px){nav .links{display:none}nav .btn{margin-inline-start:auto}}
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,80px)}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(circle,rgba(214,255,58,.22),transparent 60%);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;position:relative}
+@media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hero h1 span{display:block}
+.y27{display:inline-block;margin-bottom:18px;padding:8px 16px;border-radius:999px;background:var(--li);color:var(--ink);font-weight:900;font-size:16px;transform:rotate(-1.5deg)}
+.hero h1 .s2{color:var(--li)}
+.hero .lead{margin:22px 0 28px;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.facts b{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:500;font-size:15px;white-space:nowrap}
+.facts b:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--li)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+/* compiler */
+.cmp{background:var(--ink);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,40,.45),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;transform:rotate(-1.2deg)}
+.cmp .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#16163a;font:500 13px "JetBrains Mono",monospace;color:#9a9ac8;direction:ltr}
+.cmp .bar i{width:11px;height:11px;border-radius:50%;background:#3a3a66}.cmp .bar i:first-child{background:var(--hot)}.cmp .bar i:nth-child(2){background:var(--li)}
+.cmp .bar span{margin-left:auto}
+.cmp .in{padding:18px 20px;border-bottom:1px dashed #2c2c55}
+.lab{font:700 12px/1 Heebo;color:#8d8dbd;display:block;margin-bottom:8px}
+.typed{font-size:19px;color:#fff;min-height:30px}
+.typed:after{content:"";display:inline-block;width:9px;height:20px;background:var(--li);margin-inline-start:3px;vertical-align:-3px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.out{padding:16px 20px 20px;min-height:300px}
+.ln{display:flex;gap:10px;align-items:baseline;margin:0 0 9px;color:#e6e6ff;font-size:15px;line-height:1.5;opacity:0;transform:translateY(6px);transition:.35s}
+.ln.on{opacity:1;transform:none}
+.tag{flex:none;font:700 12px Heebo;padding:3px 9px;border-radius:999px;color:var(--ink);white-space:nowrap}
+.meter{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#16163a;color:#c9c9f0;font-size:14px}
+.meter .tr{flex:1;height:10px;border-radius:9px;background:#2b2b55;overflow:hidden}
+.meter .fl{height:100%;width:12%;background:var(--hot);border-radius:9px;transition:width 1.2s cubic-bezier(.2,.8,.2,1),background .6s}
+.meter b{white-space:nowrap;min-width:5.5em}
+/* marquee */
+.logos{background:var(--pa);padding:44px 0 50px;overflow:hidden;direction:ltr}
+.logos .t{direction:rtl;text-align:center;font-weight:700;color:var(--mu);margin-bottom:24px;padding:0 18px}
+.mq{display:flex;direction:ltr;width:max-content;gap:16px;animation:mq 46s linear infinite;margin-bottom:16px}
+.mq.rev{animation-direction:reverse;animation-duration:52s}
+.logos:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lg{flex:none;width:200px;height:104px;background:#fff;border-radius:18px;display:grid;place-items:center;padding:18px 24px;box-shadow:0 1px 0 rgba(12,12,34,.06),0 8px 24px rgba(12,12,34,.06)}
+.lg img{max-height:64px;max-width:100%;object-fit:contain}
+.lg.inv{background:var(--ink)}
+/* pains */
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+@media(max-width:860px){.pains{grid-template-columns:minmax(0,1fr)}}
+.pain{background:#fff;border-radius:var(--r);padding:26px}
+.pain .q{font:700 40px/1 Karantina;color:var(--hot);margin-bottom:10px}
+/* demo */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 22px}
+.tabs button{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 16px Heebo;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--li);color:var(--ink);border-color:var(--li)}
+.vs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px}
+@media(max-width:860px){.vs{grid-template-columns:minmax(0,1fr)}}
+.card{border-radius:var(--r);padding:24px 26px}
+.bad{background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3)}
+.good{background:#fff;color:var(--ink)}
+.card .lab{color:inherit;opacity:.7;font-size:13px;margin-bottom:12px}
+.bad .pq{font-size:22px;line-height:1.4}
+.res{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:15px;opacity:.85}
+.good .res{border-color:#e4e2da;opacity:1;color:var(--mu)}
+.good ol{margin:0;padding:0;list-style:none}
+.good li{display:flex;gap:10px;align-items:baseline;margin-bottom:9px;font-size:16px}
+/* method */
+.prompt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:44px}
+@media(max-width:1000px){.prompt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.prompt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.let{background:#fff;border-radius:var(--r);padding:20px 18px 22px;position:relative;overflow:hidden;transition:transform .2s}
+.let:hover{transform:translateY(-4px)}
+.let .L{font:700 110px/.8 Karantina;color:var(--co);direction:ltr;display:block;margin-bottom:12px}
+.let:nth-child(2n) .L{color:var(--hot)}
+.let small{display:block;font:500 13px "JetBrains Mono",monospace;color:var(--mu);direction:ltr;text-align:right;margin-bottom:4px}
+.let p{font-size:15px;color:var(--mu);margin:0}
+/* sessions */
+.sess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+@media(max-width:960px){.sess{grid-template-columns:minmax(0,1fr)}}
+.ses{border-radius:var(--r);padding:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.ses .n{font:700 76px/.85 Karantina;color:var(--li)}
+.ses ul{margin:14px 0 0;padding:0;list-style:none}
+.ses li{padding:9px 0;border-top:1px solid rgba(255,255,255,.12);font-size:16px}
+.ses.wa{background:var(--li);color:var(--ink);border:0}
+.ses.wa .n{color:var(--co)}.ses.wa li{border-color:rgba(12,12,34,.15)}
+/* who */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+@media(max-width:960px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.who{grid-template-columns:minmax(0,1fr)}}
+.wh{background:#fff;border-radius:var(--r);padding:24px;border-top:8px solid var(--co)}
+.wh:nth-child(2){border-color:var(--hot)}.wh:nth-child(3){border-color:var(--li)}.wh:nth-child(4){border-color:var(--ink)}
+.wh p{font-size:15px;color:var(--mu);margin:0}
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}}
+.ph{position:relative}
+.ph img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:16px 16px 0 var(--li)}
+.ph .badge{position:absolute;bottom:18px;inset-inline-start:-12px;background:var(--hot);color:#fff;font:700 28px/1 Karantina;padding:12px 18px 8px;border-radius:14px;transform:rotate(-3deg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:30px 0}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st b{display:block;font:700 clamp(48px,5vw,68px)/.9 Karantina;color:var(--li)}
+.st span{font-size:14px;opacity:.8}
+.press{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;opacity:.75;font-size:15px}
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:40px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#000}
+.stage img{width:100%;height:100%;object-fit:cover;min-height:220px}
+.stage figcaption{position:absolute;inset:auto 0 0 0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:14px}
+.stage figcaption b{display:block;font-size:17px}
+.side{display:grid;gap:16px;grid-template-rows:1fr 1fr}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{padding:10px 16px;border-radius:999px;background:#fff;font-weight:700;font-size:15px}
+.chips span.big{background:var(--co);color:#fff}
+/* price */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.price{grid-template-columns:minmax(0,1fr)}}
+.tk{background:#fff;color:var(--ink);border-radius:30px;padding:clamp(26px,4vw,40px);position:relative;box-shadow:0 30px 70px rgba(0,0,50,.35)}
+.tk:before,.tk:after{content:"";position:absolute;top:50%;width:34px;height:34px;border-radius:50%;background:var(--co);transform:translateY(-50%)}
+.tk:before{right:-17px}.tk:after{left:-17px}
+.amt{display:flex;align-items:flex-start;gap:6px;font:700 clamp(110px,14vw,170px)/.8 Karantina;color:var(--co);margin:8px 0 6px}
+.amt small{font-size:.38em;margin-top:.15em}
+.tk ul{list-style:none;padding:0;margin:20px 0 24px}
+.tk li{display:flex;gap:12px;padding:10px 0;border-top:1px solid #ecebe4;font-size:16px}
+.tk li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--li);display:grid;place-items:center;font-weight:900;font-size:13px}
+.tk .btn{width:100%;justify-content:center;font-size:20px;min-height:62px}
+.tk .note{font-size:13px;color:var(--mu);text-align:center;margin:12px 0 0}
+.pay{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.pay span{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:9px;border:1px solid #e2e0d8;background:#fff;font:700 13px Heebo;color:var(--ink);white-space:nowrap}
+.pay .bit{background:#00c8d7;border-color:#00c8d7;color:#fff;font-family:Arial,sans-serif;font-size:15px;letter-spacing:-.3px}
+.pay .ap{background:#000;border-color:#000;color:#fff;font-family:-apple-system,Arial,sans-serif}
+.pay .gp{font-family:Arial,sans-serif}.pay .gp b{color:#4285f4}
+.pay svg{width:18px;height:18px}
+/* faq */
+.faq{max-width:860px;margin-top:36px}
+details{background:#fff;border-radius:18px;margin-bottom:10px;padding:0 22px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:700 30px/0.8 Karantina;color:var(--co);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mu);padding-bottom:18px;margin:0}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
+form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;opacity:.9}
+input,select,textarea{font:16px Heebo;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:13px 14px;min-height:50px;width:100%}
+select option{color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.msg{grid-column:1/-1;display:none;background:var(--li);color:var(--ink);border-radius:16px;padding:16px 18px}
+.msg.on{display:block}
+.msg .ctas{margin-top:12px}.msg .btn{min-height:46px;font-size:16px}
+.alt{margin-top:26px;display:grid;gap:10px;font-size:16px}
+.alt a{text-decoration:none;font-weight:700}
+footer{background:var(--ink);color:#9a9ab8;padding:30px max(5vw,18px);font-size:14px;border-top:1px solid #222247}
+footer .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.sticky{position:fixed;inset:auto 12px 12px 12px;z-index:30;display:none}
+@media(max-width:700px){.sticky.on{display:block}.sticky .btn{width:100%;justify-content:center;box-shadow:0 6px 0 #9fc400,0 10px 30px rgba(0,0,0,.35)}}
+.date{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:6px 12px;border-radius:10px;background:rgba(214,255,58,.14);color:var(--li);font-weight:700;font-size:15px;white-space:nowrap}
+.ses.wa .date{background:rgba(35,35,255,.1);color:var(--co)}
+.dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:18px 0 4px}
+.dates div{background:var(--pa);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mu)}
+.dates b{display:block;color:var(--ink);font-size:17px}
+.ev{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:64px 0 0}
+.ev h3{font:700 clamp(36px,4.4vw,56px)/1 Karantina;margin:0}
+.ev span{color:var(--mu);font-weight:500}
+.bham{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:240px 240px;gap:16px;margin-top:22px}
+.bham figure:first-child{grid-row:1/3}
+@media(max-width:900px){.bham{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}.bham figure:first-child{grid-column:1/-1;grid-row:auto}}
+.bham figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#000}
+.bham img{width:100%;height:100%;object-fit:cover;min-height:180px}
+.bham figcaption{position:absolute;inset:auto 0 0 0;padding:34px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:13px}
+.bham figcaption b{display:block;font-size:16px}
+@media(prefers-reduced-motion:reduce){.mq,.typed:after{animation:none}.ln{transition:none}*{scroll-behavior:auto}}
+/* accessibility + floating buttons */
+.skip{position:fixed;top:-100px;right:12px;z-index:100;background:var(--li);color:var(--ink);padding:12px 18px;border-radius:12px;font-weight:900}
+.skip:focus{top:12px}
+.fab{position:fixed;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .15s}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:32px;height:32px}
+.fab.wa{left:18px;background:#25d366;color:#fff}
+.fab.ac{right:18px;background:var(--co);color:#fff;border:2px solid #fff}
+@media(max-width:700px){.fab{bottom:86px;width:54px;height:54px}}
+.apanel{position:fixed;right:18px;bottom:90px;z-index:60;width:min(320px,calc(100vw - 36px));background:#fff;color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 20px 60px rgba(0,0,40,.35);display:none}
+.apanel.on{display:block}
+@media(max-width:700px){.apanel{bottom:150px}}
+.apanel h2{font:900 20px Heebo;margin:0 0 12px}
+.apanel .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.apanel button{min-height:48px;border-radius:12px;border:2px solid #dcdbe6;background:#f7f7fb;color:var(--ink);font:700 15px Heebo;cursor:pointer;padding:6px 8px}
+.apanel button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.apanel .x{position:absolute;top:10px;left:10px;width:40px;min-height:40px;padding:0;font-size:22px;line-height:1}
+.apanel a{display:block;margin-top:12px;font-weight:700;color:var(--co)}
+.mqbtn{display:block;margin:6px auto 0;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 15px Heebo;cursor:pointer;direction:rtl}
+html.fs1{zoom:1.15}html.fs2{zoom:1.3}
+html.gray{filter:grayscale(1)}
+html.hc{filter:contrast(1.45)}
+html.ul a{text-decoration:underline!important;text-underline-offset:3px;outline:2px dashed currentColor;outline-offset:2px}
+html.rf *{font-family:Arial,Helvetica,sans-serif!important;letter-spacing:0!important}
+html.nm *,html.nm *:before,html.nm *:after{animation:none!important;transition:none!important}
+.stmt{max-width:860px;margin:18px auto 0;color:#c9c9e0}
+.stmt summary{font-size:15px;padding:8px 0;color:#fff}
+.stmt summary:after{color:var(--li)}
+.stmt div{font-size:14px;line-height:1.7;padding-bottom:14px}
+.stmt h3{font-size:16px;color:#fff;margin:14px 0 4px}
+.stmt a{color:var(--li)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+
+<nav aria-label="ניווט ראשי"><div class="w">
+  <a class="logo" href="#top"><i dir="ltr">/prompt</i> דביר כהן</a>
+  <div class="links"><a href="#demo">לפני ואחרי</a><a href="#course">מה בקורס</a><a href="#about">מי אני</a><a href="#stage">במה</a><a href="#faq">שאלות</a><a href="#contact">צור קשר</a></div>
+  <a class="btn lime" data-buy href="checkout.html">להרשמה · 499 ₪</a>
+</div></nav>
+
+<main id="main" tabindex="-1">
+<header class="band blue hero" id="top"><div class="w hgrid">
+  <div>
+    <span class="y27">2027 · הגיע הזמן לעלות רמה</span>
+    <h1><span>תפסיקו לבקש.</span><span class="s2">תתחילו לתדרך.</span></h1>
+    <p class="lead">ה-AI לא טיפש — הוא פשוט לא קיבל בריף. בשני מפגשי לייב תלמדו לכתוב פרומפטים שמוציאים מ-ChatGPT, Claude ו-Gemini עבודה של איש מקצוע: קופי שמוכר, קמפיינים, מחקרי שוק, תמונות ותהליכים שלמים.</p>
+    <div class="ctas"><a class="btn lime" data-buy href="checkout.html">אני בפנים — 499 ₪</a><a class="btn ghost" href="#demo">תראו לי את ההבדל</a></div>
+    <div class="facts"><b>מתחילים ב-5.1.2027</b><b>2 מפגשי לייב בזום</b><b>קבוצת וואטסאפ לתמיכה ודוגמאות</b><b>לעסקים ולאנשי שיווק</b></div>
+  </div>
+  <div class="cmp" role="region" aria-label="הדגמה חיה: הפיכת בקשה גנרית לפרומפט מקצועי">
+    <div class="bar"><i></i><i></i><i></i><span>prompt-compiler.ai</span></div>
+    <div class="in"><span class="lab">מה רוב האנשים כותבים</span><div class="typed" id="typed"></div></div>
+    <div class="out" id="out"><span class="lab">מה תכתבו אחרי הקורס</span></div>
+    <div class="meter"><b id="mq">תוצאה גנרית</b><div class="tr"><div class="fl" id="fl"></div></div></div>
+  </div>
+</div></header>
+
+<section class="logos" aria-label="לקוחות">
+  <div class="t">מותגים שעובדים איתי על AI, שיווק ומכירות אונליין</div>
+  <div class="mq" id="mq1"></div>
+  <div class="mq rev" id="mq2"></div>
+  <button type="button" class="mqbtn" id="pauseBtn" aria-pressed="false">עצירת התנועה בעמוד</button>
+</section>
+
+<section class="band"><div class="w">
+  <h2>כולם משתמשים ב-AI.<br>מעטים מקבלים ממנו <span class="mark">תוצאות</span>.</h2>
+  <div class="pains">
+    <div class="pain"><div class="q">"זה נשמע כמו רובוט"</div><p>הקופי יוצא שטוח, מלא קלישאות ונשמע אותו דבר כמו של המתחרים. אתם מבזבזים יותר זמן על תיקונים מאשר על כתיבה.</p></div>
+    <div class="pain"><div class="q">"הוא פשוט ממציא"</div><p>מספרים שלא קיימים, טענות שאסור לפרסם, מחקר שנראה משכנע ולא מחזיק מים. בלי מבנה נכון אין לכם דרך לסמוך על התשובה.</p></div>
+    <div class="pain"><div class="q">"כל פעם מאפס"</div><p>אין שיטה, אין תבניות, אין תהליך. כל משימה מתחילה מדף ריק ונגמרת בעשר הודעות של "לא, לא ככה".</p></div>
+  </div>
+</div></section>
+
+<section class="band blue" id="demo"><div class="w">
+  <h2>לפני ואחרי. אותו AI, תוצאה אחרת.</h2>
+  <p class="lead" style="margin-top:16px;opacity:.9">בחרו תחום וראו איך נראה פרומפט של מתחיל מול פרומפט שנבנה בשיטה שתלמדו בקורס.</p>
+  <div class="tabs" role="tablist" id="tabs" aria-label="תחומים להדגמה"></div>
+  <div class="vs" role="tabpanel" id="dpanel" aria-live="polite">
+    <div class="card bad"><span class="lab">לפני</span><div class="pq" id="dBad"></div><div class="res" id="dBadR"></div></div>
+    <div class="card good"><span class="lab">אחרי</span><ol id="dGood"></ol><div class="res" id="dGoodR"></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="method"><div class="w">
+  <h2>השיטה: <span style="direction:ltr;display:inline-block">P.R.O.M.P.T</span></h2>
+  <p class="lead" style="margin-top:16px">שש שכבות שהופכות כל בקשה לבריף שאיש מקצוע היה שמח לקבל. אחרי הקורס זה יוצא לכם אוטומטית.</p>
+  <div class="prompt" id="prompt"></div>
+</div></section>
+
+<section class="band dk" id="course"><div class="w">
+  <h2>מה מקבלים ב-<span style="color:var(--li)">499 ₪</span></h2>
+  <div class="sess">
+    <div class="ses"><div class="n">מפגש 1</div><h3>היסודות שמשנים הכל</h3><span class="date">יום ג׳ · 5.1.2027 · 20:00–22:30</span><ul>
+      <li>איך מודלים "חושבים" ולמה הם ממציאים</li><li>שיטת P.R.O.M.P.T צעד אחר צעד</li><li>תפקיד, הקשר ודוגמאות — השלישייה שמכפילה איכות</li><li>ChatGPT, Claude, Gemini — מתי להשתמש במה</li><li>תרגול חי על משימות אמיתיות שלכם</li></ul></div>
+    <div class="ses"><div class="n">מפגש 2</div><h3>פרומפטים שעובדים בשבילכם</h3><span class="date">יום ג׳ · 12.1.2027 · 20:00–22:30</span><ul>
+      <li>קופי למודעות, דפי נחיתה ומיילים בקול של המותג</li><li>מחקר מתחרים, קהלים ומילות מפתח</li><li>פרומפטים לתמונות ולקריאייטיב</li><li>שרשור פרומפטים לתהליך עבודה שלם</li><li>בניית ספריית פרומפטים אישית לעסק</li></ul></div>
+    <div class="ses wa"><div class="n">וואטסאפ</div><h3>קבוצת תמיכה ודוגמאות</h3><span class="date">נפתחת עם ההרשמה</span><ul>
+      <li>שאלות ותשובות גם אחרי הקורס</li><li>דוגמאות ופרומפטים מוכנים לשימוש</li><li>עדכונים על כלים ומודלים חדשים</li><li>קהילה של אנשי שיווק ובעלי עסקים</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="who"><div class="w">
+  <h2>למי זה מתאים</h2>
+  <div class="who">
+    <div class="wh"><h3>בעלי עסקים</h3><p>שרוצים לחסוך שעות עבודה ולהוציא מה-AI תוכן, מחקר ותהליכים ברמה של צוות.</p></div>
+    <div class="wh"><h3>אנשי שיווק</h3><p>קופי, קמפיינים, מודעות ותוכן לרשתות — מהר יותר ובלי שזה יישמע כמו מכונה.</p></div>
+    <div class="wh"><h3>מרקטינג ופרפורמנס</h3><p>ניתוח נתונים, מחקר קהלים, וריאציות למודעות ובריפים לקריאייטיב.</p></div>
+    <div class="wh"><h3>כל מי שעובד עם AI</h3><p>אם אתם כבר משתמשים ב-ChatGPT ומרגישים שאתם מקבלים רק חצי ממנו — זה בשבילכם.</p></div>
+  </div>
+</div></section>
+
+<section class="band blue" id="about"><div class="w ab">
+  <div class="ph"><img src="assets/img/dvir.jpg" alt="דביר כהן מרצה על במה"><div class="badge">מרצה בינלאומי</div></div>
+  <div>
+    <h2>נעים מאוד, דביר כהן.</h2>
+    <p class="lead" style="margin-top:18px">מייסד EZ-Commerce ו"אמזון בקליק". יותר מ-15 שנה אני בונה ומגדיל מותגים אונליין — ובשנים האחרונות AI הוא חלק מכל דבר שאנחנו עושים: מחקר שוק, קופי, תמונות ווידאו, דשבורדים וסוכנים אוטומטיים שעובדים בשביל הלקוחות שלנו כל יום.</p>
+    <p class="lead">בקורס הזה אני מלמד בדיוק את מה שאני מפעיל אצל הלקוחות — בלי תיאוריה מיותרת, עם פרומפטים שעובדים.</p>
+    <div class="stats">
+      <div class="st"><b>15+</b><span>שנות ניסיון באונליין</span></div>
+      <div class="st"><b>200+</b><span>לקוחות</span></div>
+      <div class="st"><b>300+</b><span>מוצרים שליווינו</span></div>
+      <div class="st"><b>3</b><span>מדינות שבהן הרציתי</span></div>
+    </div>
+    <div class="press"><span>כפי שסוקר ב:</span><span>חדשות 13</span><span>גלובס</span><span>כלכליסט</span><span>TheMarker</span><span>הארץ</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="stage"><div class="w">
+  <h2>מסינגפור ועד בירמינגהם — אליכם לזום.</h2>
+  <p class="lead" style="margin-top:16px">ב-Growth Asia Summit 2025 במרינה ביי סנדס, סינגפור, עליתי לפאנלים על מהפכת הקמעונאות והחדשנות השיווקית באסיה — לצד מנהלים ממותגים מובילים באזור. את אותם תובנות על AI, צרכנים ושיווק אני מביא לקורס, בעברית ובגובה העיניים.</p>
+  <div class="stage">
+    <figure><img src="assets/img/t1.jpg" alt="פאנל ב-Growth Asia Summit 2025 בסינגפור" loading="lazy"><figcaption><b>Growth Asia Summit 2025 · סינגפור</b>פאנל: Asia's Consumer &amp; Retail Revolution</figcaption></figure>
+    <div class="side">
+      <figure><img src="assets/img/t3.jpg" alt="פאנל שני ב-Growth Asia Summit 2025" loading="lazy"><figcaption><b>Growth Asia Summit 2025</b>פאנל: Marketing &amp; Innovation in Focus</figcaption></figure>
+      <figure><img src="assets/img/t2.jpg" alt="דביר כהן מדבר בפאנל בסינגפור" loading="lazy"><figcaption><b>Marina Bay Sands</b>סינגפור</figcaption></figure>
+    </div>
+  </div>
+  <div class="ev"><h3>AMAFEST UK 2026 · בירמינגהם</h3><span>16 באוקטובר 2026 · כנס מוכרי האמזון של בריטניה</span></div>
+  <p class="lead" style="margin-top:10px">הרצאה מעשית מול אולם מלא של סוחרים ומותגים: איך משתמשים ב-AI וב-Claude Code כדי להגדיל עסק במסחר אלקטרוני — פרומפטים, תמונות, תהליכים וסוכנים שעובדים בשבילך. ההרצאה הייתה בנויה כמו הקורס: צעד אחר צעד, עם דוגמאות שאפשר להעתיק ולהפעיל.</p>
+  <div class="bham">
+    <figure><img src="assets/img/b1.jpg" alt="דביר כהן מרצה מול אולם מלא ב-AMAFEST UK בבירמינגהם" loading="lazy"><figcaption><b>"This is a practical session"</b>אולם מלא של סוחרים ומותגים</figcaption></figure>
+    <figure><img src="assets/img/b3.jpg" alt="שקופית על Claude Code בהרצאה של דביר כהן" loading="lazy"><figcaption><b>AI ומסחר אלקטרוני</b>מ-Claude Code לתהליך עבודה</figcaption></figure>
+    <figure><img src="assets/img/b2.jpg" alt="דביר כהן על הבמה ב-AMAFEST UK" loading="lazy"><figcaption><b>AMAFEST UK 2026</b>בירמינגהם</figcaption></figure>
+    <figure><img src="assets/img/b5.jpg" alt="קהל הסוחרים בהרצאה" loading="lazy"><figcaption><b>הקהל</b>מוכרי אמזון ומותגי D2C</figcaption></figure>
+    <figure><img src="assets/img/b4.jpg" alt="דביר כהן מסביר על הבמה" loading="lazy"><figcaption><b>על הבמה</b>שאלות ותשובות</figcaption></figure>
+  </div>
+  <div class="chips"><span class="big">Growth Asia Summit 2025 — סינגפור</span><span class="big">AMAFEST UK 2026 — בירמינגהם</span><span>Global Sources Summit</span><span>כנס PMI השנתי — ישראל</span><span>סדנאות למותגים ולמוכרים</span></div>
+</div></section>
+
+<section class="band blue" id="price"><div class="w price">
+  <div>
+    <h2>ההחלטה הכי משתלמת שלך ל-2027.<br><span style="color:var(--li)">שני ערבים. 499 ₪.</span></h2>
+    <p class="lead" style="margin-top:18px">השנה החדשה מתחילה ב-5.1 — תתחילו אותה כשה-AI עובד בשבילכם, לא להפך. פרומפט טוב אחד יכול לחסוך לכם יום עבודה. הקורס נותן לכם את השיטה לכתוב כאלה כל פעם מחדש — ואת הקבוצה שתעזור לכם כשנתקעים.</p>
+  </div>
+  <div class="tk">
+    <span class="lab" style="color:var(--mu)">קורס פרומפטים — מחזור ינואר 2027</span>
+    <div class="amt">499<small>₪</small></div>
+    <div class="dates"><div><b>מפגש 1</b>יום ג׳ 5.1.2027 · 20:00</div><div><b>מפגש 2</b>יום ג׳ 12.1.2027 · 20:00</div></div>
+    <ul>
+      <li>2 מפגשי לייב בזום עם דביר</li>
+      <li>שיטת P.R.O.M.P.T + תרגול על משימות שלכם</li>
+      <li>קבוצת וואטסאפ לתמיכה, שאלות ודוגמאות</li>
+      <li>פרומפטים מוכנים לשיווק, מכירות ותוכן</li>
+    </ul>
+    <a class="btn lime" data-buy href="checkout.html">לרכישת הקורס</a>
+    <div class="pay" aria-label="אמצעי תשלום">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>כרטיס אשראי</span>
+      <span class="bit" lang="en" dir="ltr">bit</span>
+      <span class="ap" lang="en" dir="ltr">Apple Pay</span>
+      <span class="gp" lang="en" dir="ltr">Google Pay</span>
+      <span>עד 2 תשלומים באשראי</span>
+    </div>
+    <p class="note" id="buyNote">תשלום מאובטח בסליקת SUMIT · חשבונית מס-קבלה נשלחת אוטומטית למייל</p>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="w">
+  <h2>שאלות שכולם שואלים</h2>
+  <div class="faq" id="faqs"></div>
+</div></section>
+
+<section class="band dk" id="contact"><div class="w ct">
+  <div>
+    <h2>יש שאלה?<br><span style="color:var(--li)">דברו איתי.</span></h2>
+    <p class="lead" style="margin-top:18px;opacity:.85">רוצים לשאול לפני ההרשמה, לשריין מקום או לסגור הדרכה פרטית לצוות שלכם? השאירו פרטים ואחזור אליכם.</p>
+    <div class="alt" id="alt"></div>
+  </div>
+  <form id="f" novalidate>
+    <label>שם מלא<input id="fn" name="name" required aria-required="true" autocomplete="name"></label>
+    <label>טלפון<input id="fp" name="phone" type="tel" required aria-required="true" autocomplete="tel" inputmode="tel"></label>
+    <label class="full">אימייל<input id="fe" name="email" type="email" autocomplete="email"></label>
+    <label class="full">מה מעניין אתכם?<select id="fi" name="interest"><option>הרשמה לקורס (499 ₪)</option><option>שאלה לפני הרשמה</option><option>הדרכה פרטית לצוות / לחברה</option><option>הרצאה בכנס או באירוע</option></select></label>
+    <label class="full">הודעה<textarea id="fm" name="message" placeholder="ספרו בקצרה במה אתם עובדים ומה תרצו להוציא מה-AI"></textarea></label>
+    <div class="full"><button class="btn lime" type="submit">שלחו לי</button></div>
+    <div class="msg" id="msg" role="status"></div>
+  </form>
+</div></section>
+
+</main>
+
+<footer><div class="w"><span>© 2026 דביר כהן · EZ-Commerce</span><a href="#a11y-statement" id="stmtLink" style="color:var(--li)">הצהרת נגישות</a><span>קורס פרומפטים לעסקים ולאנשי שיווק</span></div>
+<details class="stmt" id="a11y-statement"><summary>הצהרת נגישות</summary><div>
+  <p>אנו רואים חשיבות רבה במתן שירות שוויוני לכל הגולשים, ופועלים להנגיש את האתר בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013, ולתקן הישראלי ת״י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+  <h3>מה עשינו באתר</h3>
+  <p>מבנה כותרות וסימון אזורים (ניווט, תוכן ראשי, כותרת תחתונה) לקוראי מסך · קישור "דילוג לתוכן הראשי" · ניווט מלא במקלדת עם סימון פוקוס בולט · טקסט חלופי לתמונות וללוגואים · תוויות לכל שדות הטופס והודעות מצב שמוקראות · ניגודיות צבעים בהתאם לתקן · כפתור לעצירת כל התנועה בעמוד, והתחשבות בהגדרת "הפחתת תנועה" של המכשיר · תפריט נגישות: הגדלת טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים, גופן קריא ועצירת אנימציות · תצוגה מותאמת למובייל ולהגדלה עד 200%.</p>
+  <h3>מגבלות ידועות</h3>
+  <p>עמוד התשלום מופעל על ידי חברת הסליקה (SUMIT / Upay), והמפגשים מתקיימים ב-Zoom — אלה שירותים של צד שלישי, ורמת הנגישות שלהם באחריותם. הלוגואים של הלקוחות הם תמונות; שם כל מותג מופיע בטקסט החלופי.</p>
+  <h3>נתקלתם בבעיה? רכז הנגישות</h3>
+  <p>דביר כהן · דוא״ל: <a href="mailto:office.hocmaa@ez-commerce.net">office.hocmaa@ez-commerce.net</a><span id="stmtPhone"></span>. נשמח לקבל פנייה, ונחזור אליכם תוך 3 ימי עסקים. אפשר גם לבקש את התוכן או ההרשמה לקורס בדרך חלופית (טלפון או וואטסאפ).</p>
+  <p>תאריך עדכון ההצהרה: 11.12.2026.</p>
+</div></details>
+</footer>
+<div class="sticky" id="sticky"><a class="btn lime" data-buy href="checkout.html">להרשמה לקורס · 499 ₪</a></div>
+
+<a class="fab wa" id="waFab" href="#contact" aria-label="שליחת הודעה בוואטסאפ"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-2 0-3.9-.6-5.5-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<button class="fab ac" id="acBtn" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="apanel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M20 8.5c0 .6-.4 1-1 1.1l-4.5.7v3.3l1.9 6.9a1 1 0 0 1-1.9.6L12.7 15h-1.4l-1.8 6.1a1 1 0 0 1-1.9-.6l1.9-6.9v-3.3L5 9.6a1 1 0 0 1 .3-2l6.7.8 6.7-.8c.7-.1 1.3.4 1.3.9z"/></svg></button>
+<div class="apanel" id="apanel" role="dialog" aria-modal="false" aria-labelledby="aTitle">
+  <h2 id="aTitle">תפריט נגישות</h2>
+  <button type="button" class="x" id="aClose" aria-label="סגירת תפריט הנגישות">×</button>
+  <div class="g">
+    <button type="button" data-a="fs">הגדלת טקסט</button>
+    <button type="button" data-a="hc" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" data-a="gray" aria-pressed="false">גווני אפור</button>
+    <button type="button" data-a="ul" aria-pressed="false">הדגשת קישורים</button>
+    <button type="button" data-a="rf" aria-pressed="false">גופן קריא</button>
+    <button type="button" data-a="nm" aria-pressed="false">עצירת אנימציות</button>
+    <button type="button" data-a="reset" style="grid-column:1/-1">איפוס הגדרות</button>
+  </div>
+  <a href="#a11y-statement" id="aStmt">להצהרת הנגישות</a>
+</div>
+
+<script src="assets/config.js"></script>
+<script>
+{
+/* ההגדרות נמצאות ב-assets/config.js */
+const CFG=Object.assign({whatsapp:"",email:"office.hocmaa@ez-commerce.net"},window.SITE_CFG||{});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* logos */
+const LOGOS=[["gade.png","GA-DE"],["avabay.png","AVAbay"],["cannrise.png","Cannrise"],["lupash.png","Lupash Games"],["semko.png","SEMKO"],["aromapet.png","Aromapet"],["premier.png","Premier Dead Sea"],["orlando.png","Orlando"],["sansolid.png","SANSOLID",1],["saavy.png","Saavy Naturals",0,2.4],["comfylife.png","Comfylife"],["gora.jpg","GORA Coffee"],["harmonica.png","Blow Harmonica"],["benandtonic.png","Ben & Tonic",0,1.5],["bestcoffee.svg","Best Coffee and Tea"]];
+const tile=([f,n,inv,sc])=>`<div class="lg${inv?' inv':''}"><img src="assets/logos/${f}" alt="${esc(n)}" loading="lazy"${sc?` style="transform:scale(${sc})"`:''}></div>`;
+const half=Math.ceil(LOGOS.length/2), a=LOGOS.slice(0,half), b=LOGOS.slice(half).concat(LOGOS.slice(0,2));
+$('#mq1').innerHTML=a.map(tile).join('')+'<span style="display:contents" aria-hidden="true">'+a.concat(a).map(tile).join('')+'</span>';
+$('#mq2').innerHTML=LOGOS.slice(half).map(tile).join('')+'<span style="display:contents" aria-hidden="true">'+LOGOS.slice(0,2).concat(b,b).map(tile).join('')+'</span>';
+
+/* hero compiler */
+const TAGS={role:["תפקיד","#d6ff3a"],ctx:["הקשר","#7cc7ff"],goal:["מטרה","#ff8a94"],ex:["דוגמה","#ffd36b"],fmt:["פורמט","#b9a6ff"],chk:["בדיקה","#7ef0c0"]};
+const SHOW=[
+ {q:"תכתוב לי פוסט על הקורס שלנו",l:[["role","אתה קופירייטר בכיר שכותב לאינסטגרם של מותגי לייפסטייל בישראל"],["ctx","הקהל: בעלי עסקים קטנים, 30–50, עמוסים ולא טכנולוגיים"],["goal","מטרה: הרשמה לוובינר — לא לייקים"],["ex","הנה 2 פוסטים שלנו שעבדו, שמור על הטון שלהם"],["fmt","3 גרסאות, עד 90 מילה, הוק בשורה הראשונה, CTA אחד"],["chk","סמן כל טענה שדורשת מקור לפני שאני מפרסם"]]},
+ {q:"תן לי רעיונות למודעות",l:[["role","אתה מנהל קריאייטיב בפרפורמנס של מטא"],["ctx","מוצר: סרום פנים, 189 ₪, קהל נשים 35+, מודעות קודמות עייפו"],["goal","מטרה: CTR גבוה יותר בלי לשנות הצעה"],["ex","שלוש המודעות המובילות שלנו מצורפות — נתח למה עבדו"],["fmt","טבלה: זווית, הוק, ויז'ואל, טקסט ראשי — 8 שורות"],["chk","הסר כל טענה רפואית או הבטחת תוצאה"]]},
+ {q:"תעשה מחקר על המתחרים שלי",l:[["role","אתה אנליסט שוק שמכין סקירה למנכ\"ל"],["ctx","אנחנו מוכרים כלי מטבח פרימיום בישראל, 4 מתחרים מצורפים"],["goal","מטרה: למצוא פער מחיר או מסר שאף אחד לא תופס"],["ex","הנה דוגמה לסקירה שאהבתי — אותו מבנה"],["fmt","טבלת השוואה + 3 המלצות פעולה בשורה אחת כל אחת"],["chk","הפרד בין עובדה מהמקורות לבין הערכה שלך"]]}
+];
+const typed=$('#typed'), out=$('#out'), fl=$('#fl'), mq=$('#mq');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const renderLines=s=>{out.innerHTML='<span class="lab">מה תכתבו אחרי הקורס</span>'+s.l.map(([k,t])=>`<div class="ln"><span class="tag" style="background:${TAGS[k][1]}">${TAGS[k][0]}</span><span>${esc(t)}</span></div>`).join('')};
+let PAUSED=false;
+const hold=async()=>{while(PAUSED)await wait(300)};
+async function loop(){
+  let i=0;
+  for(;;){
+    await hold();
+    const s=SHOW[i++%SHOW.length];
+    renderLines(s); fl.style.width='12%'; fl.style.background='var(--hot)'; mq.textContent='תוצאה גנרית';
+    if(RM){typed.textContent=s.q;out.querySelectorAll('.ln').forEach(e=>e.classList.add('on'));fl.style.width='96%';fl.style.background='var(--li)';mq.textContent='תוצאה מקצועית';return}
+    typed.textContent='';
+    if(PAUSED){typed.textContent=s.q;out.querySelectorAll('.ln').forEach(e=>e.classList.add('on'));fl.style.width='96%';fl.style.background='var(--li)';mq.textContent='תוצאה מקצועית';await hold();continue}
+    for(const ch of s.q){typed.textContent+=ch;await wait(55)}
+    await wait(700);
+    const lns=[...out.querySelectorAll('.ln')];
+    for(let k=0;k<lns.length;k++){lns[k].classList.add('on');fl.style.width=(12+(k+1)*14)+'%';await wait(520)}
+    fl.style.background='var(--li)';mq.textContent='תוצאה מקצועית';
+    await wait(3600);
+  }
+}
+loop();
+
+/* demo */
+const DEMO=[
+ {t:"קופי למודעה",bad:"תכתוב מודעה לפייסבוק לנעלי ריצה",badR:"התוצאה: \"גלה את הנוחות המושלמת! נעלי הריצה שלנו יקחו אותך רחוק 🏃\" — אפשר להחליף את שם המותג בכל מותג אחר.",good:[["role","אתה קופירייטר פרפורמנס שכותב למודעות מטא בעברית"],["ctx","מוצר: נעלי ריצה לאספלט, 449 ₪, קהל: רצים חובבים 28–45 שמתאמנים לחצי מרתון"],["goal","להביא קליקים לדף המוצר מקהל קר"],["ex","הטון שלנו: ישיר, הומור יבש, בלי סימני קריאה"],["fmt","5 גרסאות: הוק עד 8 מילים + גוף עד 40 מילה + CTA"],["chk","בלי הבטחות רפואיות, בלי 'הכי טוב בעולם'"]],goodR:"התוצאה: חמש מודעות שונות בזווית ובהוק, בטון של המותג, מוכנות לבדיקת A/B."},
+ {t:"מחקר קהל",bad:"מי קהל היעד שלי?",badR:"התוצאה: \"קהל היעד שלך הוא אנשים בגילאי 25–45 שמתעניינים באיכות\" — נכון לכל מוצר בעולם.",good:[["role","אתה חוקר צרכנים עם ניסיון במותגי D2C"],["ctx","המוצר: מנוי חודשי לקפה ספשלטי, 129 ₪. מצורפות 40 ביקורות של לקוחות"],["goal","להבין למה קונים, מה עוצר, ובאילו מילים הם משתמשים"],["ex","ציטוט מילולי מהביקורות לכל טענה"],["fmt","3 פרסונות: טריגר, חשש, משפט שהם היו אומרים"],["chk","אל תוסיף נתונים שלא מופיעים בביקורות"]],goodR:"התוצאה: פרסונות שמבוססות על מה שהלקוחות באמת כתבו — עם המילים שלהם לקופי."},
+ {t:"מייל ללקוחות",bad:"כתוב מייל מבצע לבלאק פריידי",badR:"התוצאה: \"מבצע ענק לבלאק פריידי! אל תפספסו! הנחות מטורפות!\" — נשלח לספאם בלב שלם.",good:[["role","אתה כותב מיילים לחנות אונליין שהלקוחות שלה נאמנים"],["ctx","20% הנחה על כל האתר, 3 ימים, רשימה של 8,000 לקוחות קיימים"],["goal","פתיחה גבוהה והקלקה — בלי להישמע נואש"],["ex","מצורף המייל שהביא הכי הרבה מכירות בשנה שעברה"],["fmt","3 שורות נושא + פריהדר + גוף עד 120 מילה"],["chk","בדוק שאין מילים שמפעילות פילטר ספאם"]],goodR:"התוצאה: מייל קצר בקול של המותג, שלוש שורות נושא לבדיקה, ורשימת מילים שכדאי להוריד."},
+ {t:"תמונה למוצר",bad:"תמונה של בקבוק בושם יפה",badR:"התוצאה: בקבוק גנרי שלא דומה למוצר שלכם, ברקע סגול מנצנץ.",good:[["role","אתה צלם מוצר שמצלם לקמפיין פרימיום"],["ctx","בקבוק זכוכית מרובע, פקק עץ — תמונת המוצר האמיתית מצורפת"],["goal","תמונה לאינסטגרם שמשדרת יוקרה שקטה"],["ex","השראה: אור בוקר רך, אבן טבעית, צל ארוך"],["fmt","יחס 4:5, המוצר בשליש הימני, מקום לטקסט למעלה"],["chk","הבקבוק חייב להישאר זהה לתמונה המקורית"]],goodR:"התוצאה: תמונה שנראית כמו צילום מוצר מקצועי — של המוצר שלכם, לא של מישהו אחר."}
+];
+const tabs=$('#tabs');
+tabs.innerHTML=DEMO.map((d,i)=>`<button type="button" role="tab" id="tb${i}" aria-controls="dpanel" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}" data-i="${i}">${esc(d.t)}</button>`).join('');
+const showDemo=i=>{const d=DEMO[i];
+  tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.i==i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  $('#dpanel').setAttribute('aria-labelledby','tb'+i);
+  $('#dBad').textContent='"'+d.bad+'"';$('#dBadR').textContent=d.badR;$('#dGoodR').textContent=d.goodR;
+  $('#dGood').innerHTML=d.good.map(([k,t])=>`<li><span class="tag" style="background:${TAGS[k][1]}">${TAGS[k][0]}</span><span>${esc(t)}</span></li>`).join('')};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDemo(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{const n=DEMO.length,c=+(document.activeElement.dataset.i||0);let x=null;if(e.key==='ArrowLeft')x=(c+1)%n;if(e.key==='ArrowRight')x=(c-1+n)%n;if(x!==null){$('#tb'+x).focus();showDemo(x)}});
+showDemo(0);
+
+/* method */
+const P=[["P","Persona","תפקיד","מי ה-AI צריך להיות: קופירייטר, אנליסט, מנהל קריאייטיב."],["R","Reality","הקשר","העסק, הקהל, המוצר והמגבלות — כל מה שאיש מקצוע היה שואל."],["O","Objective","מטרה","מה נחשב הצלחה: מכירה, הרשמה, החלטה — לא \"טקסט יפה\"."],["M","Material","חומרים","דוגמאות, נתונים וקבצים שמעגנים אותו במציאות שלכם."],["P","Parameters","פורמט","אורך, מבנה, טון ומספר גרסאות — כדי שהתשובה תהיה שמישה מיד."],["T","Test","בדיקה","לגרום לו לבדוק את עצמו, לסמן הנחות ולשפר לפני שאתם מפרסמים."]];
+$('#prompt').innerHTML=P.map(([L,en,he,t])=>`<div class="let"><span class="L">${L}</span><small>${en}</small><h3>${he}</h3><p>${t}</p></div>`).join('');
+
+/* faq */
+const FAQ=[["אני לא טכנולוגי. זה יתאים לי?","בהחלט. הקורס בנוי לאנשי עסקים ושיווק, לא למתכנתים. אם אתם יודעים לכתוב הודעה בוואטסאפ — אתם יודעים לכתוב פרומפט. אנחנו רק נלמד לכתוב אותו נכון."],["באיזה כלי AI נשתמש?","ChatGPT, Claude ו-Gemini. השיטה עובדת על כולם, ונראה מתי כל אחד מהם הכי חזק. אפשר להשתתף גם עם הגרסאות החינמיות."],["איך ומתי המפגשים מתקיימים?","שני מפגשי לייב בזום, בימי שלישי 5.1.2027 ו-12.1.2027 בין 20:00 ל-22:30 — עם תרגול על משימות אמיתיות שלכם ושאלות בזמן אמת. אחרי הקורס ממשיכים בקבוצת הוואטסאפ."],["מה קורה בקבוצת הוואטסאפ?","שם שואלים שאלות, משתפים דוגמאות ופרומפטים שעובדים, ומקבלים עדכונים על כלים חדשים. זה המקום שבו הקורס ממשיך לעבוד בשבילכם."],["איך משלמים?","בכרטיס אשראי (אפשר עד 2 תשלומים), בביט, ב-Apple Pay או ב-Google Pay, בעמוד תשלום מאובטח. מיד אחרי התשלום תקבלו מייל עם אישור והצטרפות לקבוצת הוואטסאפ."],["אפשר לקבל חשבונית?","כן, חשבונית מס-קבלה נשלחת אוטומטית למייל אחרי התשלום."],["יש גרסה לצוות או לחברה?","כן. אני מעביר את הקורס גם כסדנה סגורה לצוותי שיווק ומכירות, מותאמת לתחום שלכם. השאירו פרטים בטופס ונדבר."]];
+$('#faqs').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* config-driven links */
+const wa=t=>CFG.whatsapp?`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`:'';
+document.querySelectorAll('[data-buy]').forEach(x=>{x.href='checkout.html'});
+$('#alt').innerHTML=(CFG.whatsapp?`<a href="${wa('היי דביר, אשמח לפרטים על קורס הפרומפטים')}" target="_blank" rel="noopener">וואטסאפ: +${esc(CFG.whatsapp)}</a>`:'')+`<a href="mailto:${esc(CFG.email)}">מייל: ${esc(CFG.email)}</a>`;
+
+/* form */
+$('#f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#fn').value.trim(),p=$('#fp').value.trim(),m=$('#msg');
+  $('#fn').setAttribute('aria-invalid',!n);$('#fp').setAttribute('aria-invalid',!p);
+  if(!n||!p){m.className='msg on';m.textContent='נא למלא שם וטלפון כדי שאוכל לחזור אליכם.';(!n?$('#fn'):$('#fp')).focus();return}
+  const txt=`היי דביר, ${$('#fi').value}\nשם: ${n}\nטלפון: ${p}${$('#fe').value?`\nאימייל: ${$('#fe').value}`:''}${$('#fm').value?`\n${$('#fm').value}`:''}`;
+  const mail=`mailto:${CFG.email}?subject=${encodeURIComponent('קורס פרומפטים — '+$('#fi').value)}&body=${encodeURIComponent(txt)}`;
+  m.className='msg on';
+  m.innerHTML=`<b>עוד צעד אחד:</b> בחרו איך לשלוח את הפרטים.<div class="ctas">${CFG.whatsapp?`<a class="btn" style="background:var(--ink);color:#fff" href="${wa(txt)}" target="_blank" rel="noopener">שליחה בוואטסאפ</a>`:''}<a class="btn ghost" href="${mail}">שליחה במייל</a><button type="button" class="btn ghost" id="cp">העתקת ההודעה</button></div>`;
+  $('#cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='הועתק ✓'}catch(_){ev.target.textContent='לא הצלחתי להעתיק'}});
+});
+
+/* mobile sticky buy */
+const st=$('#sticky'),pr=$('#price'),ct=$('#contact');
+const onS=()=>{const y=scrollY,a=pr.getBoundingClientRect(),c=ct.getBoundingClientRect(),vh=innerHeight;st.classList.toggle('on',y>innerHeight*.8&&!(a.top<vh&&a.bottom>0)&&!(c.top<vh&&c.bottom>0))};
+addEventListener('scroll',onS,{passive:true});onS();
+
+/* whatsapp button */
+const waFab=$('#waFab');
+if(CFG.whatsapp){waFab.href=wa('היי דביר, אשמח לפרטים על קורס הפרומפטים');waFab.target='_blank';waFab.rel='noopener';$('#stmtPhone').textContent=` · וואטסאפ/טלפון: +${CFG.whatsapp}`}
+else waFab.setAttribute('aria-label','יצירת קשר — מעבר לטופס');
+
+/* accessibility */
+const root=document.documentElement, KEY='a11y-prefs';
+let A={fs:0,hc:0,gray:0,ul:0,rf:0,nm:0};
+try{Object.assign(A,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
+if(RM&&!('nmSet' in A))A.nm=1;
+const pauseBtn=$('#pauseBtn');
+const applyA=()=>{
+  root.classList.toggle('fs1',A.fs===1);root.classList.toggle('fs2',A.fs===2);
+  ['hc','gray','ul','rf','nm'].forEach(k=>root.classList.toggle(k,!!A[k]));
+  document.querySelectorAll('#apanel [data-a]').forEach(b=>{const k=b.dataset.a;if(k==='fs')b.textContent=['הגדלת טקסט','הגדלת טקסט ×2','גודל רגיל'][A.fs];else if(k!=='reset')b.setAttribute('aria-pressed',!!A[k])});
+  PAUSED=!!A.nm;
+  document.querySelectorAll('.mq').forEach(m=>m.style.animationPlayState=A.nm?'paused':'');
+  pauseBtn.setAttribute('aria-pressed',!!A.nm);pauseBtn.textContent=A.nm?'הפעלת התנועה בעמוד':'עצירת התנועה בעמוד';
+  try{localStorage.setItem(KEY,JSON.stringify(A))}catch(_){}
+};
+applyA();
+pauseBtn.addEventListener('click',()=>{A.nm=A.nm?0:1;A.nmSet=1;applyA()});
+const panel=$('#apanel'),acBtn=$('#acBtn');
+const openP=o=>{panel.classList.toggle('on',o);acBtn.setAttribute('aria-expanded',o);if(o)panel.querySelector('[data-a]').focus();else acBtn.focus()};
+acBtn.addEventListener('click',()=>openP(!panel.classList.contains('on')));
+$('#aClose').addEventListener('click',()=>openP(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('on'))openP(false)});
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a;
+  if(k==='reset')A={fs:0,hc:0,gray:0,ul:0,rf:0,nm:0,nmSet:1};else if(k==='fs')A.fs=(A.fs+1)%3;else{A[k]=A[k]?0:1;if(k==='nm')A.nmSet=1}
+  applyA()});
+const openStmt=()=>{$('#a11y-statement').open=true};
+$('#stmtLink').addEventListener('click',openStmt);$('#aStmt').addEventListener('click',()=>{openStmt();panel.classList.remove('on');acBtn.setAttribute('aria-expanded',false)});
+}
+</script>
+</body>
+</html>
