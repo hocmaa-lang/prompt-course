@@ -357,7 +357,7 @@ html.nm *,html.nm *:before,html.nm *:after{animation:none!important;transition:n
       <div class="st"><b>15+</b><span>שנות ניסיון באונליין</span></div>
       <div class="st"><b>200+</b><span>לקוחות</span></div>
       <div class="st"><b>300+</b><span>מוצרים שליווינו</span></div>
-      <div class="st"><b>3</b><span>מדינות שבהן הרציתי</span></div>
+      <div class="st"><b>4</b><span>מדינות שבהן הרציתי</span></div>
     </div>
     <div class="press"><span>כפי שסוקר ב:</span><span>חדשות 13</span><span>גלובס</span><span>כלכליסט</span><span>TheMarker</span><span>הארץ</span></div>
   </div>
@@ -429,6 +429,7 @@ html.nm *,html.nm *:before,html.nm *:after{animation:none!important;transition:n
     <label class="full">אימייל<input id="fe" name="email" type="email" autocomplete="email"></label>
     <label class="full">מה מעניין אתכם?<select id="fi" name="interest"><option>הרשמה לקורס (499 ₪)</option><option>שאלה לפני הרשמה</option><option>הדרכה פרטית לצוות / לחברה</option><option>הרצאה בכנס או באירוע</option></select></label>
     <label class="full">הודעה<textarea id="fm" name="message" placeholder="ספרו בקצרה במה אתם עובדים ומה תרצו להוציא מה-AI"></textarea></label>
+    <input id="fh" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="full"><button class="btn lime" type="submit">שלחו לי</button></div>
     <div class="msg" id="msg" role="status"></div>
   </form>
@@ -546,17 +547,27 @@ const wa=t=>CFG.whatsapp?`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponen
 document.querySelectorAll('[data-buy]').forEach(x=>{x.href='checkout.html'});
 $('#alt').innerHTML=(CFG.whatsapp?`<a href="${wa('היי דביר, אשמח לפרטים על קורס הפרומפטים')}" target="_blank" rel="noopener">וואטסאפ: +${esc(CFG.whatsapp)}</a>`:'')+`<a href="mailto:${esc(CFG.email)}">מייל: ${esc(CFG.email)}</a>`;
 
-/* form */
-$('#f').addEventListener('submit',e=>{
+/* form: sent automatically by e-mail (FormSubmit) */
+const FORM_TO='https://formsubmit.co/ajax/hocmaa@gmail.com';
+$('#f').addEventListener('submit',async e=>{
   e.preventDefault();
-  const n=$('#fn').value.trim(),p=$('#fp').value.trim(),m=$('#msg');
+  const n=$('#fn').value.trim(),p=$('#fp').value.trim(),m=$('#msg'),btn=$('#f button[type=submit]');
   $('#fn').setAttribute('aria-invalid',!n);$('#fp').setAttribute('aria-invalid',!p);
   if(!n||!p){m.className='msg on';m.textContent='נא למלא שם וטלפון כדי שאוכל לחזור אליכם.';(!n?$('#fn'):$('#fp')).focus();return}
-  const txt=`היי דביר, ${$('#fi').value}\nשם: ${n}\nטלפון: ${p}${$('#fe').value?`\nאימייל: ${$('#fe').value}`:''}${$('#fm').value?`\n${$('#fm').value}`:''}`;
-  const mail=`mailto:${CFG.email}?subject=${encodeURIComponent('קורס פרומפטים — '+$('#fi').value)}&body=${encodeURIComponent(txt)}`;
-  m.className='msg on';
-  m.innerHTML=`<b>עוד צעד אחד:</b> בחרו איך לשלוח את הפרטים.<div class="ctas">${CFG.whatsapp?`<a class="btn" style="background:var(--ink);color:#fff" href="${wa(txt)}" target="_blank" rel="noopener">שליחה בוואטסאפ</a>`:''}<a class="btn ghost" href="${mail}">שליחה במייל</a><button type="button" class="btn ghost" id="cp">העתקת ההודעה</button></div>`;
-  $('#cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(txt);ev.target.textContent='הועתק ✓'}catch(_){ev.target.textContent='לא הצלחתי להעתיק'}});
+  if($('#fh').value)return;
+  btn.disabled=true;btn.textContent='שולח…';m.className='msg on';m.textContent='שולח את הפרטים…';
+  const data={'שם':n,'טלפון':p,'אימייל':$('#fe').value.trim()||'—','מה מעניין':$('#fi').value,'הודעה':$('#fm').value.trim()||'—','דף':location.href,
+    _subject:'ליד חדש מאתר הקורס — '+$('#fi').value+' — '+n,_template:'table',_captcha:'false'};
+  if($('#fe').value.trim())data._replyto=$('#fe').value.trim();
+  try{
+    const r=await fetch(FORM_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+    $('#f').reset();m.innerHTML='<b>תודה, '+esc(n)+'!</b> הפרטים התקבלו. אחזור אליכם בהקדם.';
+    try{window.fbq&&fbq('track','Lead',{content_name:data['מה מעניין']})}catch(_){}
+  }catch(err){
+    m.innerHTML='לא הצלחתי לשלוח כרגע. אפשר לפנות ישירות: '+(CFG.whatsapp?`<a href="${wa('היי דביר, אשמח לפרטים על קורס הפרומפטים')}" target="_blank" rel="noopener">וואטסאפ</a> או `:'')+`<a href="mailto:${esc(CFG.email)}">${esc(CFG.email)}</a>`;
+  }finally{btn.disabled=false;btn.textContent='שלחו לי'}
 });
 
 /* mobile sticky buy */

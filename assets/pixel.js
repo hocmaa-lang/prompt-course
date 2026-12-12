@@ -17,6 +17,6 @@ fbq('track','PageView');
   document.addEventListener('submit',function(e){
     var f=e.target;if(!f||!f.checkValidity||!f.checkValidity())return;
     if(page==='checkout.html')fbq('track','AddPaymentInfo',{value:P,currency:'ILS'});
-    else fbq('track','Lead');
+    /* Lead fires from the contact form only after the e-mail was sent */
   },true);
 })();
