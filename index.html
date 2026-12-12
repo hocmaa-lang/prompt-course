@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>קורס פרומפטים — דביר כהן</title>
-<meta name="claude:search" content="Hebrew landing page for an online prompt-engineering course for businesses and marketers. Visitors watch a live prompt compiler turn a vague request into a structured expert prompt, browse client logos, the curriculum of two live sessions, the instructor's international talks, pricing and FAQ, then buy or send a contact message. Electric cobalt and acid-lime poster style with huge condensed Hebrew headlines.">
+<meta name="claude:search" content="Hebrew landing page for an online prompt-engineering course for businesses and marketers. Visitors watch a live prompt compiler turn a vague request into a structured expert prompt, browse a scrolling list of job roles that use the method, the curriculum of two live sessions, the instructor's international talks, pricing and FAQ, then buy or send a contact message. Electric cobalt and acid-lime poster style with huge condensed Hebrew headlines.">
 <meta name="description" content="קורס פרומפטים לעסקים ולאנשי שיווק עם דביר כהן: 2 מפגשי לייב בזום, 5.1 ו-12.1.2027, וקבוצת וואטסאפ לתמיכה. 499 ₪.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://prompt.ez-commerce.net/">
@@ -90,9 +90,17 @@ nav .btn{min-height:44px;padding:0 20px;font-size:16px}
 .mq.rev{animation-direction:reverse;animation-duration:52s}
 .logos:hover .mq{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
-.lg{flex:none;width:200px;height:104px;background:#fff;border-radius:18px;display:grid;place-items:center;padding:18px 24px;box-shadow:0 1px 0 rgba(12,12,34,.06),0 8px 24px rgba(12,12,34,.06)}
-.lg img{max-height:64px;max-width:100%;object-fit:contain}
-.lg.inv{background:var(--ink)}
+.logos .t{font:700 clamp(40px,6vw,64px)/1 Karantina;color:var(--ink);margin-bottom:8px}
+.logos .t b{color:var(--co)}
+.logos .st{direction:rtl;text-align:center;color:var(--mu);font-size:17px;margin:0 auto 26px;padding:0 18px;max-width:640px}
+.rl{flex:none;direction:rtl;width:300px;border-radius:20px;padding:18px 22px 20px;background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(12,12,34,.06),0 8px 24px rgba(12,12,34,.06)}
+.rl b{display:block;font:700 40px/1 Karantina;color:var(--co);margin-bottom:6px}
+.rl span{display:block;font-size:15px;line-height:1.45}
+.rl span:before{content:"← ";font-weight:900}
+.rl.c2{background:var(--co);color:#fff}.rl.c2 b{color:var(--li)}
+.rl.c3{background:var(--ink);color:#fff}.rl.c3 b{color:var(--li)}
+.rl.c4{background:var(--li);color:var(--ink)}.rl.c4 b{color:var(--ink)}
+@media(max-width:600px){.rl{width:250px;padding:16px 18px}.rl b{font-size:34px}.rl span{font-size:14px}}
 /* pains */
 .pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
 @media(max-width:860px){.pains{grid-template-columns:minmax(0,1fr)}}
@@ -284,8 +292,9 @@ html.nm *,html.nm *:before,html.nm *:after{animation:none!important;transition:n
   </div>
 </div></header>
 
-<section class="logos" aria-label="לקוחות">
-  <div class="t">מותגים שעובדים איתי על AI, שיווק ומכירות אונליין</div>
+<section class="logos" aria-label="למי הקורס מתאים">
+  <h2 class="t">קורס אחד. <b>כל תפקיד.</b></h2>
+  <p class="st">מי שכותב ל-AI כל יום יוצא מהקורס עם שיטה שעובדת בדיוק בעבודה שלו.</p>
   <div class="mq" id="mq1"></div>
   <div class="mq rev" id="mq2"></div>
   <button type="button" class="mqbtn" id="pauseBtn" aria-pressed="false">עצירת התנועה בעמוד</button>
@@ -468,12 +477,12 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* logos */
-const LOGOS=[["gade.png","GA-DE"],["avabay.png","AVAbay"],["cannrise.png","Cannrise"],["lupash.png","Lupash Games"],["semko.png","SEMKO"],["aromapet.png","Aromapet"],["premier.png","Premier Dead Sea"],["orlando.png","Orlando"],["sansolid.png","SANSOLID",1],["saavy.png","Saavy Naturals",0,2.4],["comfylife.png","Comfylife"],["gora.jpg","GORA Coffee"],["harmonica.png","Blow Harmonica"],["benandtonic.png","Ben & Tonic",0,1.5],["bestcoffee.svg","Best Coffee and Tea"]];
-const tile=([f,n,inv,sc])=>`<div class="lg${inv?' inv':''}"><img src="assets/logos/${f}" alt="${esc(n)}" loading="lazy"${sc?` style="transform:scale(${sc})"`:''}></div>`;
-const half=Math.ceil(LOGOS.length/2), a=LOGOS.slice(0,half), b=LOGOS.slice(half).concat(LOGOS.slice(0,2));
-$('#mq1').innerHTML=a.map(tile).join('')+'<span style="display:contents" aria-hidden="true">'+a.concat(a).map(tile).join('')+'</span>';
-$('#mq2').innerHTML=LOGOS.slice(half).map(tile).join('')+'<span style="display:contents" aria-hidden="true">'+LOGOS.slice(0,2).concat(b,b).map(tile).join('')+'</span>';
+/* roles marquee */
+const ROLES1=[["אנשי שיווק","קמפיין שלם מבריף אחד: מודעות, מיילים ופוסטים"],["בעלי עסקים","חוסכים שעות בשבוע על תוכן, מחקר ומענה ללקוחות"],["מתכנתים","קוד, בדיקות ותיעוד מהר יותר, עם פחות תיקונים"],["מוכרים באמזון","ליסטינג, מילות מפתח ותשובות ללקוחות בדקות"],["קופירייטרים","10 הוקים לבחירה במקום דף לבן"],["אנשי מכירות","מייל המשך שמקבל תשובה"],["מנהלי סושיאל","חודש תוכן מסודר בטבלה אחת"],["מעצבים","בריף ויזואלי ופרומפט מדויק לתמונה"]];
+const ROLES2=[["מנהלי מוצר","אפיון ו-User Stories מסודרים מהטיוטה הראשונה"],["משאבי אנוש","מודעת דרושים ושאלות לראיון בטון של החברה"],["מנהלים","סיכום ישיבה, החלטות ומשימות פתוחות"],["פרילנסרים","הצעת מחיר מקצועית ב-5 דקות"],["יועצים ומאמנים","תוכן ללקוחות, לסדנאות ולרשתות"],["אנשי שירות","תשובה ללקוח כועס, בטון הנכון"],["אנליסטים","מקובץ אקסל לתובנות בשפה פשוטה"],["מורים ומרצים","מערך שיעור, מצגת ומבחן בזמן קצר"]];
+const tile=([n,u],i)=>`<div class="rl c${i%4+1}"><b>${esc(n)}</b><span>${esc(u)}</span></div>`;
+const row=(id,L)=>{$(id).innerHTML=L.map(tile).join('')+'<span style="display:contents" aria-hidden="true">'+L.concat(L,L).map(tile).join('')+'</span>'};
+row('#mq1',ROLES1);row('#mq2',ROLES2);
 
 /* hero compiler */
 const TAGS={role:["תפקיד","#d6ff3a"],ctx:["הקשר","#7cc7ff"],goal:["מטרה","#ff8a94"],ex:["דוגמה","#ffd36b"],fmt:["פורמט","#b9a6ff"],chk:["בדיקה","#7ef0c0"]};
@@ -529,7 +538,7 @@ const P=[["P","Persona","תפקיד","מי ה-AI צריך להיות: קופיר
 $('#prompt').innerHTML=P.map(([L,en,he,t])=>`<div class="let"><span class="L">${L}</span><small>${en}</small><h3>${he}</h3><p>${t}</p></div>`).join('');
 
 /* faq */
-const FAQ=[["אני לא טכנולוגי. זה יתאים לי?","בהחלט. הקורס בנוי לאנשי עסקים ושיווק, לא למתכנתים. אם אתם יודעים לכתוב הודעה בוואטסאפ — אתם יודעים לכתוב פרומפט. אנחנו רק נלמד לכתוב אותו נכון."],["באיזה כלי AI נשתמש?","ChatGPT, Claude ו-Gemini. השיטה עובדת על כולם, ונראה מתי כל אחד מהם הכי חזק. אפשר להשתתף גם עם הגרסאות החינמיות."],["איך ומתי המפגשים מתקיימים?","שני מפגשי לייב בזום, בימי שלישי 5.1.2027 ו-12.1.2027 בין 20:00 ל-22:30 — עם תרגול על משימות אמיתיות שלכם ושאלות בזמן אמת. אחרי הקורס ממשיכים בקבוצת הוואטסאפ."],["מה קורה בקבוצת הוואטסאפ?","שם שואלים שאלות, משתפים דוגמאות ופרומפטים שעובדים, ומקבלים עדכונים על כלים חדשים. זה המקום שבו הקורס ממשיך לעבוד בשבילכם."],["איך משלמים?","בכרטיס אשראי (אפשר עד 2 תשלומים), בביט, ב-Apple Pay או ב-Google Pay, בעמוד תשלום מאובטח. מיד אחרי התשלום תקבלו מייל עם אישור והצטרפות לקבוצת הוואטסאפ."],["אפשר לקבל חשבונית?","כן, חשבונית מס-קבלה נשלחת אוטומטית למייל אחרי התשלום."],["יש גרסה לצוות או לחברה?","כן. אני מעביר את הקורס גם כסדנה סגורה לצוותי שיווק ומכירות, מותאמת לתחום שלכם. השאירו פרטים בטופס ונדבר."]];
+const FAQ=[["אני לא טכנולוגי. זה יתאים לי?","בהחלט. הקורס בנוי לאנשי עסקים, שיווק ומכירות, ולא צריך שום רקע טכני. אם אתם יודעים לכתוב הודעה בוואטסאפ — אתם יודעים לכתוב פרומפט. אנחנו רק נלמד לכתוב אותו נכון."],["באיזה כלי AI נשתמש?","ChatGPT, Claude ו-Gemini. השיטה עובדת על כולם, ונראה מתי כל אחד מהם הכי חזק. אפשר להשתתף גם עם הגרסאות החינמיות."],["איך ומתי המפגשים מתקיימים?","שני מפגשי לייב בזום, בימי שלישי 5.1.2027 ו-12.1.2027 בין 20:00 ל-22:30 — עם תרגול על משימות אמיתיות שלכם ושאלות בזמן אמת. אחרי הקורס ממשיכים בקבוצת הוואטסאפ."],["מה קורה בקבוצת הוואטסאפ?","שם שואלים שאלות, משתפים דוגמאות ופרומפטים שעובדים, ומקבלים עדכונים על כלים חדשים. זה המקום שבו הקורס ממשיך לעבוד בשבילכם."],["איך משלמים?","בכרטיס אשראי (אפשר עד 2 תשלומים), בביט, ב-Apple Pay או ב-Google Pay, בעמוד תשלום מאובטח. מיד אחרי התשלום תקבלו מייל עם אישור והצטרפות לקבוצת הוואטסאפ."],["אפשר לקבל חשבונית?","כן, חשבונית מס-קבלה נשלחת אוטומטית למייל אחרי התשלום."],["יש גרסה לצוות או לחברה?","כן. אני מעביר את הקורס גם כסדנה סגורה לצוותי שיווק ומכירות, מותאמת לתחום שלכם. השאירו פרטים בטופס ונדבר."]];
 $('#faqs').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* config-driven links */
