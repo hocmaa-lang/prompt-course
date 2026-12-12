@@ -166,6 +166,12 @@ nav .btn{min-height:44px;padding:0 20px;font-size:16px}
 .stage figcaption{position:absolute;inset:auto 0 0 0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:14px}
 .stage figcaption b{display:block;font-size:17px}
 .side{display:grid;gap:16px;grid-template-rows:1fr 1fr}
+.il{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:40px}
+.il figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:4/3}
+.il img{width:100%;height:100%;object-fit:cover;display:block}
+.il figcaption{position:absolute;inset:auto 0 0 0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:14px}
+.il figcaption b{display:block;font-size:17px}
+@media(max-width:860px){.il{grid-template-columns:minmax(0,1fr)}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chips span{padding:10px 16px;border-radius:999px;background:#fff;font-weight:700;font-size:15px}
 .chips span.big{background:var(--co);color:#fff}
@@ -404,6 +410,11 @@ html.nm *,html.nm *:before,html.nm *:after{animation:none!important;transition:n
     <figure><img src="assets/img/b2.jpg" alt="דביר כהן על הבמה ב-AMAFEST UK" loading="lazy"><figcaption><b>AMAFEST UK 2026</b>בירמינגהם</figcaption></figure>
     <figure><img src="assets/img/b5.jpg" alt="קהל הסוחרים בהרצאה" loading="lazy"><figcaption><b>הקהל</b>מוכרי אמזון ומותגי D2C</figcaption></figure>
     <figure><img src="assets/img/b4.jpg" alt="דביר כהן מסביר על הבמה" loading="lazy" style="object-position:50% 12%"><figcaption><b>על הבמה</b>שאלות ותשובות</figcaption></figure>
+  </div>
+  <div class="il">
+    <div><div class="ev"><h3>ובבית · ישראל</h3><span>כנסים, הרצאות וסדנאות לסוחרים ולמותגים</span></div>
+    <p class="lead" style="margin-top:10px">לפני הבמות בחו״ל היו הבמות כאן: כנס PMI השנתי, מכון הייצוא, ערבי הרצאה וסדנאות של אמזון בקליק. סוחרים ובעלי עסקים ישראלים למדו ממני איך לעבוד חכם יותר עם כלים דיגיטליים, ועכשיו גם עם AI.</p></div>
+    <figure><img src="assets/img/il1.jpg" alt="דביר כהן מרצה על במה בישראל" loading="lazy" style="object-position:50% 20%"><figcaption><b>על הבמה בישראל</b>הרצאה לסוחרים ובעלי עסקים</figcaption></figure>
   </div>
   <div class="chips"><span class="big">Growth Asia Summit 2025 — סינגפור</span><span class="big">AMAFEST UK 2026 — בירמינגהם</span><span>Global Sources Summit</span><span>כנס PMI השנתי — ישראל</span><span>סדנאות למותגים ולמוכרים</span></div>
 </div></section>
